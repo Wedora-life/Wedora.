@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedora – Wedding Invitation Builder</title>
+<meta name="claude:search" content="Wedora is a demo wedding invitation website builder. Edit couple names, date, venue and message, pick one of four themes, add a photo and MP3 music, and watch a mobile-style invitation preview with countdown and RSVP update live. Similar to digital invitation platforms like DigiWed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Amiri&family=Great+Vibes&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--tx:#222;--mu:#777;--bd:#e3ded8;--ac:#8a5a44;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--card:#222126;--tx:#eee;--mu:#9a98a0;--bd:#38363d;--ac:#d9a07f;--acx:#1a1a1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--card:#222126;--tx:#eee;--mu:#9a98a0;--bd:#38363d;--ac:#d9a07f;--acx:#1a1a1a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif}
+header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font:600 22px 'Playfair Display',Georgia,serif;margin:0}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:10px;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.p{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.tabs{display:flex;gap:8px;padding:0 16px 12px}.tabs .btn{flex:1}.tabs .on{background:var(--ac);color:var(--acx)}
+main{display:grid;gap:16px;padding:0 16px 24px;max-width:1100px;margin:auto}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:14px 0 8px}.panel h2:first-child{margin-top:0}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input[type=text],input[type=date],input[type=time],textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.th{padding:10px;border:2px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:600 13px Inter,sans-serif;cursor:pointer;text-align:left}
+.th.on{border-color:var(--ac)}.th i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tg{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:14px;margin:6px 0}
+audio{width:100%;margin-top:8px}
+.stage{display:flex;justify-content:center}
+.phone{width:100%;max-width:380px;border-radius:26px;overflow:hidden;border:8px solid #222;background:var(--pbg);color:var(--ptx);--pbg:#fbf7ee;--ptx:#3b3024;--pac:#b08d57;--phd:#f1e8d4;max-height:760px;overflow-y:auto}
+.phone[data-t=emerald]{--pbg:#0f3d33;--ptx:#f3ead2;--pac:#d6b56a;--phd:#0a2c25}
+.phone[data-t=floral]{--pbg:#fff1f4;--ptx:#5a2b3a;--pac:#d96a8a;--phd:#ffd9e2}
+.phone[data-t=blue]{--pbg:#eef5fc;--ptx:#1d3557;--pac:#4a86c5;--phd:#cfe3f7}
+.hero{background:var(--phd);text-align:center;padding:34px 20px 26px}
+.ph{width:130px;height:130px;border-radius:50%;margin:0 auto 14px;border:3px solid var(--pac);background:var(--pbg) center/cover;display:flex;align-items:center;justify-content:center;font-size:36px}
+.ttl{letter-spacing:.2em;font-size:11px;text-transform:uppercase;color:var(--pac)}
+.names{font:400 34px/1.15 'Playfair Display',Georgia,serif;margin:8px 0}
+.amp{color:var(--pac);font-style:italic}
+.sec{padding:22px 20px;text-align:center;border-top:1px solid var(--pac)}
+.sec h3{font:600 18px 'Playfair Display',Georgia,serif;margin:0 0 8px;color:var(--pac)}
+.cd{display:flex;justify-content:center;gap:10px}.cd div{min-width:58px;padding:8px 4px;border:1px solid var(--pac);border-radius:10px}.cd b{display:block;font-size:22px}.cd span{font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gal div{aspect-ratio:1;border-radius:8px;background:var(--phd);border:1px solid var(--pac)}
+.pb{margin:4px;padding:9px 14px;border-radius:20px;border:1px solid var(--pac);background:transparent;color:var(--ptx);font:600 13px Inter,sans-serif;cursor:pointer}.pb.on{background:var(--pac);color:var(--pbg)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;display:none;z-index:5;max-width:90%}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:6}.modal.on{display:flex}.modal .panel{width:100%;max-width:420px}
+.modal textarea{height:200px}
+@media(min-width:860px){main{grid-template-columns:380px 1fr}.tabs{display:none}.pv,.ed{display:block!important}}
+.pv,.ed{display:none}.pv.on,.ed.on{display:block}
+.L{max-width:1000px;margin:auto;padding:0 16px 32px}.L section{padding:28px 0}.L h2{font:600 26px 'Playfair Display',Georgia,serif;margin:0 0 6px;text-align:center}.L .sub{text-align:center;color:var(--mu);margin:0 0 18px}
+.lh{text-align:center}.lh h1{font:600 34px/1.2 'Playfair Display',Georgia,serif;margin:10px 0}.lh p{color:var(--mu);max-width:520px;margin:0 auto 16px}.kick{font-size:11px;letter-spacing:.18em;color:var(--ac);font-weight:600}
+.minis{display:flex;justify-content:center;gap:10px;margin-top:24px}.mini{width:30%;max-width:150px;aspect-ratio:9/16;border-radius:16px;border:4px solid #222;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px;background:#fbf7ee;color:#3b3024}.mini small{font-size:7px;letter-spacing:.12em;color:#b08d57}.mini b{font:600 16px 'Playfair Display',Georgia,serif;margin:6px 0}.mini span{font-size:9px}
+.mini[data-t=emerald]{background:#0f3d33;color:#f3ead2}.mini[data-t=floral]{background:#fff1f4;color:#5a2b3a}.mini[data-t=blue]{background:#eef5fc;color:#1d3557}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}.c h3{margin:0 0 4px;font-size:16px}.c p,.c li{margin:0;color:var(--mu);font-size:14px}.c ul{padding-left:18px;margin:8px 0 0}.n{width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--acx);display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:8px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:8px}summary{font-weight:600;cursor:pointer}details p{color:var(--mu);margin:8px 0 0;font-size:14px}.cta{text-align:center}
+.tp{cursor:pointer}.tp.sel{outline:3px solid var(--ac);outline-offset:2px}.minis.f .mini{width:22%}.ord{max-width:520px;margin:16px auto 0;text-align:left}#themes{max-height:240px;overflow:auto}#omodal textarea{height:80px}#omodal .ord{margin:0;max-height:90vh;overflow:auto}#toast{z-index:9}
+.phone{position:relative;scroll-behavior:smooth;--pf:'Cormorant Garamond',Georgia,serif;font-family:var(--pf);font-size:16px}[data-v=Hindu]{--pf:'Playfair Display',Georgia,serif}
+.cv,.hr{min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:30px 20px;position:relative;background:var(--pbg)}.fr{position:absolute;inset:12px;border:1px solid var(--pac);opacity:.5;pointer-events:none}
+.im{width:100%;flex:1;margin:16px 0;min-height:250px;background:radial-gradient(circle at 50% 40%,var(--phd),var(--pbg)) center/cover;display:flex;align-items:center;justify-content:center;font-size:64px}[data-v=Hindu] .im{border-radius:999px 999px 0 0;width:78%;border:2px solid var(--pac)}[data-v=Christian] .im{width:72%;border:6px double var(--pac)}[data-v=Common] .im{border-radius:50%;width:240px;flex:none;height:240px;border:3px solid var(--pac)}
+.k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-family:Inter,sans-serif}.ar{font:400 30px Amiri,serif;color:var(--pac)}.nm2{font:400 34px/1.1 var(--pf);letter-spacing:.14em;text-transform:uppercase}.nm2 i{display:block;font-size:20px;color:var(--pac);letter-spacing:.05em;text-transform:none;margin:4px 0}
+.obtn{background:var(--dk);color:var(--dt);border:0;padding:14px 30px;border-radius:30px;letter-spacing:.18em;font:600 12px Inter,sans-serif;text-transform:uppercase;cursor:pointer}
+.nv{position:sticky;top:0;z-index:3;background:var(--dk);color:var(--dt);display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font:11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}.nv a{color:inherit;margin-left:10px;cursor:pointer}.nv b{font:italic 400 20px var(--pf);text-transform:none}#pg{position:absolute;left:0;bottom:0;height:3px;background:var(--pac);width:0}
+.ps{padding:34px 20px;text-align:left}.ps.dk{background:var(--dk);color:var(--dt)}.ps .k{opacity:.7}.ps h3{font:400 28px/1.2 var(--pf);margin:8px 0 14px;color:inherit}.ps p{margin:0 0 10px}
+.bx{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--pac);margin-top:16px}.bx div{padding:10px 2px;text-align:center;border-right:1px solid var(--pac);font-size:18px}.bx div:last-child{border:0}.bx small{display:block;font:9px Inter,sans-serif;letter-spacing:.14em;opacity:.7}
+.ev{border:1px solid var(--pac);border-radius:14px;padding:14px;margin:12px 0;background:rgba(127,127,127,.08)}.lk{display:block;text-align:center;padding:12px;border-radius:10px;background:var(--dk);color:var(--dt);text-decoration:none;font:12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}.lk.o{background:none;color:inherit;border:1px solid var(--pac)}
+.fam{border:1px solid var(--pac);padding:16px;margin-bottom:12px}.fam b{font:400 26px var(--pf);letter-spacing:.1em;text-transform:uppercase;display:block}
+.wf input,.wf textarea{background:#fff;color:#222;margin-bottom:6px}.wi{border:1px solid var(--pac);padding:12px;margin-top:10px;background:rgba(127,127,127,.08)}.av{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--pac);color:var(--pbg);align-items:center;justify-content:center;font:12px Inter,sans-serif;margin-right:8px}
+.mq{overflow:hidden;white-space:nowrap;background:var(--dk);color:var(--dt);padding:12px 0;font:italic 16px var(--pf);border-top:1px solid var(--pac)}.mq span{display:inline-block;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.im{overflow:hidden}.sp{display:flex;width:100%;align-self:stretch}.sp div{flex:1}.fp{width:84px;height:84px;border-radius:50%;border:2px solid var(--pac);float:right;margin-left:10px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes pu{0%{box-shadow:0 0 0 0 var(--pac)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}@keyframes fall{to{transform:translateY(720px) rotate(360deg)}}@keyframes pl{50%{opacity:.35}}
+.an .cv>:not(.fr):not(.pts),.an .hr>:not(.fr):not(.pts){animation:up .9s both}.an .cv>:nth-child(3),.an .hr>:nth-child(3){animation-delay:.25s}.an .cv>:nth-child(4),.an .hr>:nth-child(4){animation-delay:.5s}.obtn{animation:pu 2s infinite}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}.pts{position:absolute;inset:0;overflow:hidden;pointer-events:none}.pts span{position:absolute;top:-24px;color:var(--pac);opacity:.7;animation:fall linear infinite}.cd div:last-child b{animation:pl 1s infinite}
+@media(prefers-reduced-motion:reduce){.phone *{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.L{display:flex;flex-direction:column}.L>section{order:3}.L>.lh{order:0}.L>#order{order:1}.L>#how{order:2}.bx{display:flex}.bx div{flex:1}.ev:empty{display:none}
+#app.inv .ed,#app.inv header,#app.inv .tabs{display:none!important}#app.inv main{display:block}#app.inv .pv{display:flex!important;justify-content:center}
+.hh{background:var(--pbg);color:var(--ptx);text-align:center;padding:48px 22px}.hh .k{color:var(--pac);opacity:1;letter-spacing:.26em}.hh h3{font:400 46px/1.1 'Great Vibes',cursive;color:var(--pac);margin:10px 0 14px}.hh p{font-style:italic;opacity:.85}
+.hc{border:1px solid color-mix(in srgb,var(--pac) 35%,transparent);border-radius:28px;padding:26px 16px;margin:16px 0;background:#ffffff99;box-shadow:0 8px 24px color-mix(in srgb,var(--pac) 12%,transparent)}.hc .sc{font:400 40px 'Great Vibes',cursive;color:var(--pac)}.hc .cp,.cp{font:600 15px Cinzel,serif;letter-spacing:.1em;text-transform:uppercase;margin:6px 0}
+.hb{display:inline-block;padding:12px 22px;border:1px solid var(--pac);border-radius:16px;color:var(--pac);text-decoration:none;font:12px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;margin:4px}.hn{font:400 28px/1.2 Cinzel,serif;letter-spacing:.1em;text-transform:uppercase}.hn i{font:400 44px 'Great Vibes',cursive;color:var(--pac);text-transform:none;margin:0 6px}
+.hh .cd div{border:0;min-width:62px}.hh .cd b{font:400 40px 'Playfair Display',serif;color:var(--pac)}.mbw{position:sticky;bottom:16px;height:0;z-index:4}.mb{position:absolute;right:14px;bottom:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--pac);background:var(--pbg);color:var(--pac);cursor:pointer;font-size:18px}
+.ld{width:60%;height:2px;background:color-mix(in srgb,var(--pac) 25%,transparent);margin:0 auto 10px;overflow:hidden}.ld i{display:block;height:100%;background:var(--pac);animation:ldb 2.4s ease-out both}@keyframes ldb{from{width:0}to{width:100%}}
+select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:20px;font:600 13px Inter,sans-serif;cursor:pointer}.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch}.cd2{flex:0 0 62%;max-width:230px;scroll-snap-align:center;text-align:center}.cd2 .mini{width:100%;max-width:none}.cd2 .nm{font:600 18px 'Playfair Display',Georgia,serif;margin:10px 0 8px}.cd2 .bt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.cd2 .btn{padding:8px 11px;font-size:13px;border-radius:20px}.bdg{position:absolute;top:8px;left:8px;font-size:9px!important;background:#0007;color:#fff;padding:2px 7px;border-radius:10px}.cd2 .mini{position:relative}
+</style>
+</head>
+<body>
+<div id="land"><div class="L">
+<section class="lh"><div class="kick">WEDORA · DIGITAL WEDDING INVITATIONS</div><h1>Invite family and friends beautifully, in one link</h1><p>Create a personalised wedding invitation website with your photos, music, countdown and RSVP, then share it on WhatsApp in minutes.</p><a class="btn" href="#how">How it works</a>
+<div class="minis"><div class="mini" data-t="ivory"><small>WE’RE GETTING MARRIED</small><b>Aisha &amp; Daniel</b><span>20 March 2027</span></div><div class="mini" data-t="emerald"><small>NIKAH CEREMONY</small><b>Aisha &amp; Daniel</b><span>20 March 2027</span></div><div class="mini" data-t="floral"><small>SAVE THE DATE</small><b>Aisha &amp; Daniel</b><span>20 March 2027</span></div></div></section>
+<section id="how"><h2>How it works</h2><p class="sub">Three simple steps, no technical knowledge needed.</p><div class="g"><div class="c"><div class="n">1</div><h3>Choose a design</h3><p>Pick from 20 designs: Muslim, Hindu, Christian and common styles, in Malayalam and English.</p></div><div class="c"><div class="n">2</div><h3>Add your details</h3><p>Enter names, date, time, venue and your message. Upload a photo and background music, and watch the live preview update instantly.</p></div><div class="c"><div class="n">3</div><h3>Share the link</h3><p>Publish and send one personal link, such as domain.com/invite/couple-name. Guests open it on their phone with no login.</p></div></div></section>
+<section id="order"><h2>Choose your design</h2><p class="sub">20 designs in Malayalam and English. Swipe to browse.</p><div class="chips" id="chips"></div><div class="car" id="car"></div>
+<div class="modal" id="omodal"><div class="panel ord"><div style="text-align:right"><button class="btn" id="oc">Close</button></div><h2>Your details</h2><label>Design</label><select id="o_t"></select><label>Function</label><select id="o_fn"></select><span id="pk" hidden></span><label>Your name</label><input type="text" id="o_cust"><label>WhatsApp number</label><input type="text" id="o_phone"><div class="row"><div><label>Groom</label><input type="text" id="o_groom"></div><div><label>Bride</label><input type="text" id="o_bride"></div></div><div class="row"><div><label>Date</label><input type="date" id="o_date"></div><div><label>Time</label><input type="time" id="o_time"></div></div><label>Venue</label><input type="text" id="o_venue"><label>Venue area</label><input type="text" id="o_vs"><label>Groom’s parents</label><input type="text" id="o_gp"><label>Groom’s home</label><input type="text" id="o_gh"><label>Bride’s parents</label><input type="text" id="o_bp"><label>Bride’s home</label><input type="text" id="o_bh"><label>Nikah / Muhurtham / Church time</label><input type="text" id="o_x"><label>Couple photo</label><input type="file" id="o_img" accept="image/*"><label>Groom photo</label><input type="file" id="o_gimg" accept="image/*"><label>Bride photo</label><input type="file" id="o_bimg" accept="image/*"><label>Background music (MP3)</label><input type="file" id="o_mp3" accept="audio/*"><label>Other details and message</label><textarea rows="3" id="o_msg"></textarea><button class="btn p" id="o_go" style="width:100%;margin-top:12px">Submit my details</button><p id="o_res" style="font-size:13px;color:var(--mu);margin:8px 0 0"></p></div></div></section>
+<section><h2>What’s included</h2><p class="sub">Everything guests need in one invitation page.</p><div class="g"><div class="c"><h3>Live countdown</h3><p>Counts down to your wedding day.</p></div><div class="c"><h3>Photo and gallery</h3><p>Couple photo and a wedding gallery section.</p></div><div class="c"><h3>Background music</h3><p>Your own MP3 with play and pause for guests.</p></div><div class="c"><h3>Event details</h3><p>Date, time, venue and extra event schedules.</p></div><div class="c"><h3>RSVP</h3><p>Guests reply Attending, Maybe or Can’t make it.</p></div><div class="c"><h3>Mobile first</h3><p>Looks great on any phone, tablet or desktop.</p></div><div class="c"><h3>Your own hosting</h3><p>Photos, videos and music stay on your domain.</p></div><div class="c"><h3>Download card</h3><p>Export the invitation, with image and PDF later.</p></div></div></section>
+
+
+
+
+</div></div>
+<div id="app" hidden><a id="bkd" class="btn" href="#" style="margin:12px;display:inline-block">← Back to designs</a>
+<header><h1 style="cursor:pointer" onclick="location.hash=''">Wedora ♡</h1><div><button class="btn" id="dl">Export text</button> <button class="btn p" id="pub">Publish</button></div></header>
+<div class="tabs"><button class="btn on" data-tab="ed">Edit</button><button class="btn" data-tab="pv">Preview</button></div>
+<main>
+<section class="ed on panel">
+<h2>Language</h2><div class="chips" id="langs"><button class="chip on" data-l="en">English</button><button class="chip" data-l="ml">മലയാളം</button><button class="chip" data-l="both">Both</button></div><h2>Theme (20 designs)</h2><div class="themes" id="themes"></div>
+<h2>Details</h2>
+<div class="row"><div><label>Bride</label><input type="text" data-k="bride"></div><div><label>Groom</label><input type="text" data-k="groom"></div></div>
+<label>Heading</label><input type="text" data-k="title">
+<div class="row"><div><label>Date</label><input type="date" data-k="date"></div><div><label>Time</label><input type="time" data-k="time"></div></div>
+<label>Venue</label><input type="text" data-k="venue">
+<label>Message</label><textarea rows="3" data-k="msg"></textarea>
+<label>Event name</label><input type="text" data-k="ev"><label>Ceremony time (Nikah / Muhurtham / Church)</label><input type="text" data-k="x" placeholder="optional"><label>Groom’s parents</label><input type="text" data-k="gp"><label>Groom’s home</label><input type="text" data-k="gh"><label>Bride’s parents</label><input type="text" data-k="bp"><label>Bride’s home</label><input type="text" data-k="bh"><label>Venue area</label><input type="text" data-k="vs">
+<h2>Media</h2>
+<label>Couple photo</label><input type="file" id="img" accept="image/*"><label>Groom photo</label><input type="file" id="gimg" accept="image/*"><label>Bride photo</label><input type="file" id="bimg" accept="image/*"><label>Background image for this design</label><input type="file" id="bgf" accept="image/*">
+<label>Background music (MP3)</label><input type="file" id="mp3" accept="audio/*">
+<audio id="aud" controls hidden></audio>
+<h2>Sections</h2>
+<label class="tg"><input type="checkbox" data-s="events" checked> Wedding details</label>
+<label class="tg"><input type="checkbox" data-s="gallery" checked> Photo gallery</label>
+<label class="tg"><input type="checkbox" data-s="rsvp" checked> RSVP</label>
+<button class="btn" id="xp" style="width:100%;margin-top:10px">Copy data for Google Sheet</button><p style="font-size:12px;color:var(--mu)">Demo only: nothing is saved, and uploads stay in your browser.</p>
+</section>
+<section class="pv stage"><div class="phone" id="ph"></div></section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="panel"><h2>Invitation text</h2><textarea id="out" readonly></textarea><div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="cp">Copy</button><button class="btn p" id="cl">Close</button></div></div></div>
+<script>
+var T=[['emerald','Emerald Nikah','#d6b56a','Muslim','#0f3d33','#f3ead2','#0a2c25'],['midnight','Midnight Mehr','#e0b44c','Muslim','#14213d','#f1e9d2','#0c1630'],['sand','Desert Sand','#a8742c','Muslim','#f6ead2','#4a3519','#ecd9b0'],['rosenikah','Rose Nikah','#b5536b','Muslim','#fbeef0','#5a2b3a','#f4d4db'],['teal','Teal Mosaic','#5fc2b4','Muslim','#0e3b43','#e9f4f2','#082b31'],
+['kumkum','Kumkum Red','#f2b84b','Hindu','#7a1020','#fde9c8','#5e0b18'],['marigold','Marigold','#e58a00','Hindu','#fff4d6','#6a3b00','#ffe3a0'],['sandal','Sandal Gold','#b8862e','Hindu','#fbf1dc','#4e3a1d','#f0dcae'],['saffron','Temple Saffron','#e8671a','Hindu','#fff0e0','#7a2e00','#ffd9b0'],['peacock','Peacock Green','#e8c04e','Hindu','#0d4a3a','#f6efd6','#083428'],
+['holy','Holy White','#9aa5b1','Christian','#fdfdfb','#2e3440','#eceff2'],['churchgold','Church Gold','#c19a3b','Christian','#fbf6ea','#3b2f1a','#f1e6c8'],['lavender','Lavender Grace','#8d6fc2','Christian','#f4f0fa','#3d2c5e','#e3d9f4'],['olive','Olive Blessing','#7d9a3c','Christian','#f2f5ea','#34401f','#e0e8cb'],['royal','Royal Cross','#c9ad6b','Christian','#1c2a4a','#f2f0e8','#121c35'],
+['ivory','Ivory Elegance','#b08d57','Common','#fbf7ee','#3b3024','#f1e8d4'],['floral','Floral Romance','#d96a8a','Common','#fff1f4','#5a2b3a','#ffd9e2'],['blue','Blue Serenity','#4a86c5','Common','#eef5fc','#1d3557','#cfe3f7'],['blush','Blush Peach','#e08a6c','Common','#fff3ee','#5c3326','#fddccf'],['noir','Noir Classic','#c9a96a','Common','#17171a','#f3efe6','#0e0e10']];
+var CAT={Muslim:['Nikah Invitation','നിക്കാഹ് ക്ഷണം'],Hindu:['Shubha Vivaham','ശുഭ വിവാഹം'],Christian:['Holy Matrimony','വിവാഹ ക്ഷണം'],Common:['We’re getting married','ഞങ്ങളുടെ വിവാഹം']};
+var ML={'Countdown':'കൗണ്ട്ഡൗൺ','Wedding Details':'വിവാഹ വിവരങ്ങൾ','Gallery':'ഗാലറി','RSVP':'മറുപടി','Will you join us?':'നിങ്ങൾ വരുമോ?','Attending':'വരൗ','Maybe':'ഒരുപക്ഷേ','Can’t make it':'വരാൻ കഴിയില്ല','Days':'ദിവസം','Hrs':'മണിക്കൂർ','Min':'മിനിറ്റ്','Sec':'സെക്കൻഡ്'};
+function L(k){var m=ML[k]||k;return s.l==='ml'?m:s.l==='both'&&m!==k?k+' · '+m:k}
+var s={l:'en',o:0,w:[],x:'',gimg:'',bimg:'',ev:'Wedding Reception',gp:'Mr. Abdul Rahman & Mrs. Nabeesa',gh:'Rose Villa, Kochi',bp:'Mr. Siraj & Mrs. Sirosha',bh:'Palm House, Thrissur',vs:'Ernakulam',t:'ivory',bride:'Aisha',groom:'Daniel',title:'We’re getting married',date:'2027-03-20',time:'16:00',venue:'The Grand Garden Hall, Kuala Lumpur',msg:'Together with our families, we joyfully invite you to celebrate our wedding day.',events:1,gallery:1,rsvp:1,img:'',rs:''};
+var $=function(i){return document.getElementById(i)};
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function when(){var d=new Date(s.date+'T'+(s.time||'00:00'));return isNaN(d)?null:d}
+function fd(){var d=when();return d?d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'Date to be announced'}
+function ft(){var d=when();return d?d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):''}
+function render(){
+ var p=$('ph'),q=T.filter(function(x){return x[0]===s.t})[0];p.style.cssText='--pbg:'+q[4]+';--ptx:'+q[5]+';--pac:'+q[2]+';--phd:'+q[6];
+ var h='<div class="hero"><div class="ph" style="'+(s.img?'background-image:url('+s.img+')':'')+'">'+(s.img?'':'💍')+'</div><div class="ttl">'+esc(s.title)+'</div><div class="names">'+esc(s.bride)+' <span class="amp">&amp;</span> '+esc(s.groom)+'</div><div>'+esc(fd())+'</div></div>';
+ h+='<div class="sec"><p style="margin:0">'+esc(s.msg)+'</p></div>';
+ h+='<div class="sec"><h3>'+L('Countdown')+'</h3><div class="cd" id="cd"></div></div>';
+ if(s.events)h+='<div class="sec"><h3>'+L('Wedding Details')+'</h3><p style="margin:0"><b>'+esc(fd())+'</b><br>'+esc(ft())+'<br>'+esc(s.venue)+'</p></div>';
+ if(s.gallery)h+='<div class="sec"><h3>'+L('Gallery')+'</h3><div class="gal"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>';
+ if(s.rsvp)h+='<div class="sec"><h3>'+L('RSVP')+'</h3><p style="margin:0 0 8px">'+L('Will you join us?')+'</p>'+['Attending','Maybe','Can’t make it'].map(function(x){return'<button class="pb'+(s.rs===x?' on':'')+'" data-r="'+x+'">'+L(x)+'</button>'}).join('')+(s.rs?'<p style="font-size:13px">Thank you! Your response (“'+esc(s.rs)+'”) is shown for demo only.</p>':'')+'</div>';
+ h+='<div class="sec" style="font-size:12px;opacity:.7">Made with Wedora</div>';
+ p.innerHTML=h;tick();
+}
+function tick(){var c=$('cd');if(!c)return;var d=when(),df=d?d-new Date():-1;
+ if(df<=0){c.innerHTML='<p style="margin:0">'+(d?'The big day is here! 🎉':'Set a date')+'</p>';return}
+ var v=[[Math.floor(df/864e5),'Days'],[Math.floor(df/36e5)%24,'Hrs'],[Math.floor(df/6e4)%60,'Min'],[Math.floor(df/1e3)%60,'Sec']];
+ c.innerHTML=v.map(function(x){return'<div><b>'+x[0]+'</b><span>'+(s.l==='ml'?L(x[1]):x[1])+'</span></div>'}).join('')}
+setInterval(tick,1000);
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2500)}
+$('themes').innerHTML=T.map(function(x){return'<button class="th" data-t="'+x[0]+'"><i style="background:'+x[2]+'"></i>'+x[1]+'</button>'}).join('');
+function marks(){document.querySelectorAll('.th').forEach(function(b){b.classList.toggle('on',b.dataset.t===s.t)})}
+document.querySelectorAll('[data-k]').forEach(function(e){e.value=s[e.dataset.k];e.addEventListener('input',function(){s[e.dataset.k]=e.value;render()})});
+document.querySelectorAll('[data-s]').forEach(function(e){e.addEventListener('change',function(){s[e.dataset.s]=e.checked?1:0;render()})});
+$('themes').addEventListener('click',function(e){var b=e.target.closest('.th');if(b){s.t=b.dataset.t;marks();render()}});
+$('ph').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(b){s.rs=b.dataset.r;render()}});
+document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});
+ document.querySelector('.ed').classList.toggle('on',b.dataset.tab==='ed');document.querySelector('.pv').classList.toggle('on',b.dataset.tab==='pv')})});
+$('img').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){s.img=r.result;render()};r.readAsDataURL(f)});
+$('mp3').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var a=$('aud');a.src=URL.createObjectURL(f);a.hidden=false;toast('Music loaded. Use the player to preview.')});
+$('pub').addEventListener('click',function(){toast('Demo: the live link (domain.com/invite/'+(s.bride+'-'+s.groom).toLowerCase().replace(/[^a-z0-9]+/g,'-')+') isn’t created yet.')});
+$('dl').addEventListener('click',function(){$('out').value=s.title+'\n'+s.bride+' & '+s.groom+'\n\n'+s.msg+'\n\nDate: '+fd()+'\nTime: '+ft()+'\nVenue: '+s.venue;$('modal').classList.add('on')});
+$('cl').addEventListener('click',function(){$('modal').classList.remove('on')});
+$('cp').addEventListener('click',function(){var o=$('out');o.select();try{navigator.clipboard.writeText(o.value).then(function(){toast('Copied')},function(){toast('Press and hold to copy')})}catch(x){toast('Select the text to copy')}});
+var SCRIPT_URL='';var pick='ivory';
+document.querySelectorAll('.tp').forEach(function(e){e.addEventListener('click',function(){pick=e.dataset.t;document.querySelectorAll('.tp').forEach(function(x){x.classList.toggle('sel',x===e)});T.forEach(function(t){if(t[0]===pick)$('pk').textContent=t[1]})})});
+$('o_go').addEventListener('click',function(){
+ var v=function(i){return $(i).value.trim()};
+ if(!v('o_cust')||!v('o_groom')||!v('o_bride')){toast('Please enter your name and the couple’s names');return}
+ var d={customer:v('o_cust'),phone:v('o_phone'),template:pick,eventType:v('o_fn'),groom:v('o_groom'),bride:v('o_bride'),date:v('o_date'),time:v('o_time'),venue:v('o_venue'),message:v('o_msg')};
+ var r=$('o_res');
+ if(!SCRIPT_URL){r.textContent='Demo: details were not sent. The Google Sheet link is not connected yet.';toast('Demo only, nothing was sent');return}
+ r.textContent='Sending...';
+ fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(){r.textContent='Thank you! We received your details.';toast('Details sent')}).catch(function(){r.textContent='Could not send. Please try again.'});
+});
+var cf='All';
+function chipsR(){$('chips').innerHTML=['All','Muslim','Hindu','Christian','Common'].map(function(c){return'<button class="chip'+(c===cf?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join('')}
+function carR(){$('car').innerHTML=T.filter(function(t){return cf==='All'||t[3]===cf}).map(function(t){return'<div class="cd2"><div class="mini" style="background:linear-gradient('+t[6]+','+t[4]+');color:'+t[5]+'"><span class="bdg">'+t[3]+'</span><small style="color:'+t[2]+'">'+CAT[t[3]][0]+'</small><b>Aisha &amp; Daniel</b><span>20 March 2027</span></div><div class="nm">'+t[1]+'</div><div class="bt"><button class="btn" data-d="'+t[0]+'">Live demo ↗</button><button class="btn p" data-w="'+t[0]+'">I want this</button></div></div>'}).join('')}
+function setTitle(){var t=T.filter(function(x){return x[0]===s.t})[0],c=CAT[t[3]];s.title=s.l==='ml'?c[1]:s.l==='both'?c[0]+' · '+c[1]:c[0];document.querySelector('[data-k=title]').value=s.title}
+function pick2(id){var t=T.filter(function(x){return x[0]===id})[0];s.t=id;pick=id;$('pk').textContent=t[1];setTitle();marks();render()}
+$('chips').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){cf=b.dataset.c;chipsR();carR()}});
+$('car').addEventListener('click',function(e){var d=e.target.closest('[data-d]'),w=e.target.closest('[data-w]');if(d){s.c=0;s.ph='';s.img=s.gimg=s.bimg='';s.cat='';pick2(d.dataset.d);location.hash='#invite';document.querySelector('[data-tab=pv]').click()}if(w){pick2(w.dataset.w);dsR();fnR();$('omodal').classList.add('on')}});
+$('langs').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(b){s.l=b.dataset.l;document.querySelectorAll('[data-l]').forEach(function(x){x.classList.toggle('on',x===b)});setTitle();render()}});
+$('oc').addEventListener('click',function(){$('omodal').classList.remove('on')});
+chipsR();carR();
+Object.assign(ML,{'Open Invitation':'ക്ഷണം തുറക്കുക','Scroll':'സ്ക്രോൾ ചെയ്യുക','Reception':'സൽക്കാരം','Family':'കുടുംബം','Wishes':'ആശംസകൾ','Send your wish':'ആശംസ അയക്കുക','Venue Location':'വേദി ലൊക്കേഷൻ','Add to Calendar':'കലണ്ടറിൽ ചേർക്കുക','The celebration':'ആഘോഷം','Two families, one bond':'രണ്ട് കുടുംബങ്ങൾ, ഒരു ബന്ധം','Blessings from family and friends':'കുടുംബത്തിന്റെയും സുഹൃത്തുക്കളുടെയും അനുഗ്രഹങ്ങൾ','Your name':'നിങ്ങളുടെ പേര്','Your message of love & blessing...':'സ്നേഹവും അനുഗ്രഹവും നിറഞ്ഞ സന്ദേശം...','Time':'സമയം','Venue':'വേദി'});
+var CV={Muslim:['بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ','☾'],Hindu:['॥ श्री गणेशाय नमः ॥','🪔'],Christian:['✝ By the grace of God','✝'],Common:['♡','💍']};
+var QT={Muslim:['“And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquillity with them.”','Qur’an · Ar-Rum 30:21'],Hindu:['“Seven steps together, a lifetime of friendship.”','The seven steps'],Christian:['“What God has joined together, let no one separate.”','Mark 10:9'],Common:['“Two hearts, one beautiful journey.”','']};
+var BL={Muslim:['بَارَكَ ٱللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ','“May Allah bless you both, and unite you together in goodness.”','Barakallahu Lakuma'],Hindu:['','“May divine blessings be with you, always.”','Shubham Bhavatu'],Christian:['','“May God bless your home with love and joy.”','God bless you both'],Common:['','“Wishing you a lifetime of love and happiness.”','Congratulations']};
+function lum(h){return(parseInt(h.substr(1,2),16)*299+parseInt(h.substr(3,2),16)*587+parseInt(h.substr(5,2),16)*114)/1000}
+function wl(){return `<div class='k'>✨ ${s.w.length||'No'} blessings received</div>`+s.w.map(function(w,i){return `<div class='wi'><span class='av'>${esc(w.n.slice(0,2).toUpperCase())}</span><b>${esc(w.n)}</b> <small style='opacity:.6'>${w.t}</small><p style='margin:8px 0'>${esc(w.m)}</p><button class='pb${w.l?' on':''}' data-lk='${i}'>♡ ${w.l?1:0}</button></div>`}).join('')}
+function render(){
+ var p=$('ph'),q=T.filter(function(x){return x[0]===s.t})[0],c=q[3],dm=lum(q[4])<110,d=when();
+ p.dataset.v=c;p.style.cssText='--pbg:'+q[4]+';--ptx:'+q[5]+';--pac:'+q[2]+';--phd:'+q[6]+';--dk:'+(dm?q[6]:q[5])+';--dt:'+(dm?q[5]:q[4]);
+ var g=esc(s.groom),b=esc(s.bride),ev=esc(s.ev),nm=g+'<i>'+(s.l==='ml'?'ഒപ്പം':'with')+'</i>'+b;
+ var fp=function(u){return u?`<div class='fp' style='background:url(${u}) center/cover'></div>`:''},ph=function(u){return u?`<div style='background:url(${u}) center/cover'></div>`:'<div></div>'},bg=BG[s.t]?` style='background:linear-gradient(color-mix(in srgb,var(--pbg) 78%,transparent),color-mix(in srgb,var(--pbg) 78%,transparent)),url(${BG[s.t]}) center/cover'`:'';
+ var im=`<div class='im' style='${s.img?'background-image:url('+s.img+')':''}'>${s.img?'':(s.gimg||s.bimg)?`<div class='sp'>${ph(s.gimg)}${ph(s.bimg)}</div>`:CV[c][1]}</div>`;
+ var h=`<div class='cv'${bg}><div class='fr'></div><div><div class='${c==='Muslim'?'ar':'k'}'>${CV[c][0]}</div><div class='k' style='margin-top:8px'>${ev}</div></div>${im}<div><div class='nm2'>${nm}</div><p class='k' style='margin:10px 0'>${esc(fd())}</p>${s.o?'':`<button class='obtn' data-op>${L('Open Invitation')}</button>`}</div></div>`;
+ if(!s.o){p.innerHTML=h;return}
+ h=`<div class='hr' id='hr2'${bg}><div class='fr'></div>${im}<div class='k'>${L('Scroll')}</div><button class='obtn' style='padding:10px 15px;border-radius:50%;margin-top:8px' data-sc='nvx'>⌄</button></div>`;
+ h+=`<div class='nv' id='nvx'><b data-rp>${g.charAt(0)} &amp; ${b.charAt(0)}</b><span><a data-sc='rc'>${L('Reception')}</a><a data-sc='fm'>${L('Family')}</a><a data-sc='ws'>${L('Wishes')}</a><a data-mu>♪</a></span><div id='pg'></div></div>`;
+ var mo=d?d.toLocaleString('en',{month:'short'}).toUpperCase():'-',tx=g+' ✦ '+b+' ✦ '+ev+' · '+esc(fd())+' ✦ ';
+ h+=`<div class='ps dk'><div class='k'>${ev} · ${d?d.getFullYear():''}</div>${QT[c][2]?`<p class='ar' style='font-size:22px;line-height:1.8;margin:16px 0 0'>${QT[c][2]}</p>`:''}<p style='font-style:italic;margin:10px 0 6px'>${QT[c][0]}</p><div class='k'>${QT[c][1]}</div>${GR[c]?`<p style='font-style:italic;margin:22px 0 0'>${GR[c]}</p>`:''}<div class='bx'><div>${d?d.getDate():'-'}<small>DATE</small></div><div>${mo}<small>MONTH</small></div><div>${d?d.getFullYear():'-'}<small>YEAR</small></div>${s.time?`<div>${esc(ft())}<small>ONWARDS</small></div>`:''}</div></div><div class='mq'><span>${tx.repeat(8)}</span></div>`;
+ h+=`<div class='ps' style='text-align:center'><div class='k'>${L('Countdown')}</div><div class='cd' id='cd' style='margin-top:12px'></div></div>`;
+ var gi=esc(s.gp)+', '+esc(s.gh),bi=esc(s.bp)+', '+esc(s.bh),en=`We, <b>${esc(s.gp)}</b>, ${esc(s.gh)}, cordially invite you to the ${ev.toLowerCase()} of our beloved son <b>${g}</b> with <b>${b}</b>, daughter of <b>${esc(s.bp)}</b>, ${esc(s.bh)}.`,ml=`ഞങ്ങൾ <b>${esc(s.gp)}</b> (${esc(s.gh)}), ഞങ്ങളുടെ പ്രിയപുത്രൻ <b>${g}</b> - <b>${b}</b> (<b>${esc(s.bp)}</b>, ${esc(s.bh)} എന്നിവരുടെ പുത്രി) എന്നിവരുടെ ${ev} ചടങ്ങിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.`;
+ var ds=(s.date||'').replace(/-/g,'')+'T'+(s.time||'00:00').replace(':','')+'00';
+ if(s.events)h+=`<div class='ps' id='rc'><div class='k'>${L('The celebration')}</div><h3>${esc(s.title)}</h3><p>${inv(g,b,ev)}</p>${s.msg?`<p style='font-style:italic'>${esc(s.msg)}</p>`:''}<div class='k' style='margin-top:18px'>${esc(fd())}</div><div class='ev'>${s.x?`<div class='k'>${CX[c]}</div><p>${esc(s.x)}</p>`:''}${s.time?`<div class='k'>${L('Time')}</div><p>${esc(ft())}</p>`:''}${s.venue?`<div class='k'>${L('Venue')}</div><p style='font-size:20px;margin:0'>${esc(s.venue)}</p><i>${esc(s.vs)}</i>`:''}</div>${s.venue?`<a class='lk' target='_blank' rel='noopener' href='https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.venue+' '+s.vs)}'>${L('Venue Location')}</a>`:''}<a class='lk o' target='_blank' rel='noopener' href='https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(s.groom+' & '+s.bride+' '+s.ev)}&amp;dates=${ds}/${ds}&amp;location=${encodeURIComponent(s.venue)}'>${L('Add to Calendar')}</a></div>`;
+ if(s.gallery&&!s.c)h+=`<div class='ps' style='text-align:center'><h3>${L('Gallery')}</h3><div class='gal'><div></div><div></div><div></div><div></div><div></div><div></div></div></div>`;
+ h+=`<div class='ps dk' id='fm'><div class='k'>${L('Two families, one bond')}</div><h3>With the blessings of our families</h3><div class='fam'>${fp(s.gimg)}<b>${g}</b>${s.gp?`<div class='k' style='margin:8px 0'>Son of</div>${esc(s.gp)}<br><i>${esc(s.gh)}</i>`:''}</div><div class='fam'>${fp(s.bimg)}<b>${b}</b>${s.bp?`<div class='k' style='margin:8px 0'>Daughter of</div>${esc(s.bp)}<br><i>${esc(s.bh)}</i>`:''}</div></div>`;
+ h+=`<div class='ps' style='text-align:center'><div class='k'>With love</div><h3>${L('Blessings from family and friends')}</h3><p style='font-style:italic;font-size:20px'>${BL[c][2]}</p><div class='k'>${g} &amp; ${b}</div>${BL[c][0]?`<p class='ar' style='margin-top:16px'>${BL[c][0]}</p>`:''}<p style='font-style:italic'>${BL[c][1]}</p></div>`;
+ if(s.rsvp)h+=`<div class='ps dk' style='text-align:center'><h3>${L('RSVP')}</h3><p>${L('Will you join us?')}</p>`+['Attending','Maybe','Can’t make it'].map(function(x){return `<button class='pb${s.rs===x?' on':''}' style='color:var(--dt)' data-r='${x}'>${L(x)}</button>`}).join('')+(s.rs?`<p style='font-size:13px'>Thank you! (“${esc(s.rs)}”, demo only)</p>`:'')+`</div>`;
+ h+=`<div class='ps wf' id='ws'><div class='k'>Your blessings</div><h3>${L('Send your wish')}</h3><input type='text' id='wn' placeholder='${L('Your name')}'><textarea id='wm' rows='3' placeholder='${L('Your message of love & blessing...')}'></textarea><button class='obtn' style='width:100%;border-radius:6px' data-snd>${L('Send your wish')}</button><div id='wl' style='margin-top:18px'>${wl()}</div></div><div class='ps dk' style='text-align:center;font-size:12px'>Made with Wedora</div>`;
+ p.innerHTML=h;tick();
+}
+$('ph').addEventListener('scroll',function(){var e=$('ph'),x=$('pg');if(x)x.style.width=100*e.scrollTop/Math.max(1,e.scrollHeight-e.clientHeight)+'%'});
+$('ph').addEventListener('click',function(e){var t=e.target.closest('[data-op],[data-sc],[data-lk],[data-snd],[data-rp]'),ph=$('ph');if(!t)return;
+ if(t.hasAttribute('data-op')){s.o=1;render();ph.scrollTop=0}
+ else if(t.dataset.sc){ph.scrollTo({top:t.dataset.sc==='nvx'?$('hr2').offsetHeight:$(t.dataset.sc).offsetTop-48,behavior:'smooth'})}
+ else if(t.dataset.lk!==undefined){s.w[+t.dataset.lk].l^=1;$('wl').innerHTML=wl()}
+ else if(t.hasAttribute('data-rp')){s.o=0;render()}
+ else if(t.hasAttribute('data-snd')){var n=$('wn').value.trim(),m=$('wm').value.trim();if(!n||!m){toast('Please enter your name and message');return}
+  s.w.unshift({n:n,m:m,l:0,t:new Date().toLocaleString('en',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})});$('wn').value='';$('wm').value='';$('wl').innerHTML=wl();
+  if(SCRIPT_URL)fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'wish',template:s.t,groom:s.groom,bride:s.bride,name:n,message:m})}).catch(function(){});
+  toast('Wish added (demo, not saved)')}});
+var EVN={Muslim:'Nikah & Reception',Hindu:'Vivaha Muhurtham',Christian:'Holy Matrimony',Common:'Wedding Celebration'},CX={Muslim:'Nikah',Hindu:'Muhurtham',Christian:'Church ceremony',Common:'Ceremony'},GR={Muslim:'In sha Allah · إن شاء الله',Hindu:'With the blessings of the Almighty',Christian:'By the grace of God',Common:''},BG={};
+QT.Muslim[2]='وَمِنْ آَيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً';QT.Hindu[2]='ॐ गं गणपतये नमः';QT.Christian[2]='In the name of the Father, and of the Son, and of the Holy Spirit';QT.Common[2]='';
+function setEv(){var c=T.filter(function(x){return x[0]===s.t})[0][3];s.ev=EVN[c];document.querySelector('[data-k=ev]').value=s.ev}
+function up(id,fn){$(id).addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){fn(r.result);render()};r.readAsDataURL(f)})}
+up('gimg',function(v){s.gimg=v});up('bimg',function(v){s.bimg=v});up('bgf',function(v){BG[s.t]=v});
+var DM={Muslim:{groom:'Rayyan',bride:'Aaliyah',gp:'Mr. Abdul Rahman & Mrs. Nabeesa',gh:'Rose Villa, Kochi',bp:'Mr. Siraj & Mrs. Shamla',bh:'Palm House, Thrissur',venue:'Al Safa Convention Centre',vs:'Ernakulam',x:'Nikah at 11:00 AM'},Hindu:{groom:'Arjun',bride:'Meera',gp:'Mr. Gopalakrishnan & Mrs. Radhika',gh:'Sreenilayam, Thrissur',bp:'Mr. Vishnu Nambiar & Mrs. Lakshmi',bh:'Ananda Bhavan, Kozhikode',venue:'Sree Rama Kalyana Mandapam',vs:'Guruvayur',x:'Muhurtham at 10:30 AM'},Christian:{groom:'Joseph',bride:'Anna',gp:'Mr. Thomas Joseph & Mrs. Mary Thomas',gh:'Kunnel House, Kottayam',bp:'Mr. George Mathew & Mrs. Susan George',bh:'Pulickal House, Pathanamthitta',venue:'St. Mary’s Parish Hall',vs:'Kottayam',x:'Holy Mass at 10:00 AM'},Common:{groom:'Liam',bride:'Ava',gp:'Mr. David Carter & Mrs. Emma Carter',gh:'Maple House, Kochi',bp:'Mr. James Wilson & Mrs. Sarah Wilson',bh:'Lake View, Munnar',venue:'The Grand Garden Hall',vs:'Kochi',x:''}};
+function demo(){var d=DM[s.cat];for(var k in d){s[k]=d[k];var e=document.querySelector('[data-k='+k+']');if(e)e.value=d[k]}}
+function setEv(){var c=T.filter(function(x){return x[0]===s.t})[0][3];if(c===s.cat)return;s.cat=c;s.ev=EVN[c];demo();document.querySelector('[data-k=ev]').value=s.ev;setTitle()}
+function applyCfg(j){
+ if(j.templates&&j.templates.length){T.length=0;j.templates.forEach(function(r){if(r[0]&&CV[r[2]]){T.push([r[0],r[1],r[3],r[2],r[4],r[5],r[6]]);if(r[7])BG[r[0]]=r[7]}})}
+ (j.content||[]).forEach(function(r){var c=r[0];if(!CV[c])return;CV[c]=[r[2],r[1]];QT[c]=[r[3],r[4],r[5]];BL[c]=[r[6],r[7],r[8]];GR[c]=r[9];EVN[c]=r[10];CX[c]=r[11];if(r[21])FN[c]=String(r[21]).split('|');DM[c]={groom:r[12],bride:r[13],gp:r[14],gh:r[15],bp:r[16],bh:r[17],venue:r[18],vs:r[19],x:r[20]}});
+ if(!T.some(function(x){return x[0]===s.t}))s.t=T[0][0];
+ $('themes').innerHTML=T.map(function(x){return'<button class="th" data-t="'+x[0]+'"><i style="background:'+x[2]+'"></i>'+x[1]+'</button>'}).join('');marks();chipsR();carR();s.cat='';setEv();render()}
+if(SCRIPT_URL)fetch(SCRIPT_URL+'?action=config').then(function(r){return r.json()}).then(applyCfg).catch(function(){});
+$('xp').addEventListener('click',function(){var cs=['Muslim','Hindu','Christian','Common'],t=['ID\tName\tCategory\tAccent\tBackground\tText\tHeader\tBackground image URL'].concat(T.map(function(x){var u=BG[x[0]]||'';return[x[0],x[1],x[3],x[2],x[4],x[5],x[6],u.indexOf('data:')<0?u:''].join('\t')})),c=['Category\tSymbol\tOpening\tVerse\tVerse ref\tExtra line\tBlessing arabic\tBlessing text\tBlessing title\tGreeting\tEvent name\tCeremony label\tGroom\tBride\tGroom parents\tGroom home\tBride parents\tBride home\tVenue\tVenue area\tCeremony\tFunctions'].concat(cs.map(function(k){var d=DM[k];return[k,CV[k][1],CV[k][0],QT[k][0],QT[k][1],QT[k][2],BL[k][0],BL[k][1],BL[k][2],GR[k],EVN[k],CX[k],d.groom,d.bride,d.gp,d.gh,d.bp,d.bh,d.venue,d.vs,d.x,FN[k].join('|')].join('\t')}));$('out').value='== Templates tab (paste at A1) ==\n'+t.join('\n')+'\n\n== Content tab (paste at A1) ==\n'+c.join('\n');$('modal').classList.add('on')});
+var io,seen={},lk='',r0=render;
+function rvInit(){var ph=$('ph');if(!s.o)seen={};if(io)io.disconnect();io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');seen[e.target.dataset.i]=1;io.unobserve(e.target)}})},{root:ph,threshold:.1});
+ ph.querySelectorAll('.ps,.fam,.ev').forEach(function(el,i){if(seen[i])return;el.dataset.i=i;el.classList.add('rv');io.observe(el)});
+ var ch={Muslim:'✦',Hindu:'❀',Christian:'✧',Common:'♡'}[ph.dataset.v];
+ ph.querySelectorAll('.cv,.hr').forEach(function(el){var h='<div class="pts">';for(var i=0;i<9;i++)h+='<span style="left:'+(i*11+3)+'%;font-size:'+(10+i%4*4)+'px;animation-duration:'+(7+i%5*2)+'s;animation-delay:-'+(i*1.3)+'s">'+ch+'</span>';el.insertAdjacentHTML('beforeend',h+'</div>')})}
+render=function(){(hin()?rH:r0)();var ph=$('ph'),k=s.t+s.o;ph.classList.toggle('an',k!==lk);lk=k;rvInit()};
+s.cat='';setEv();
+$('themes').addEventListener('click',function(){setEv();s.o=0;render()});
+var p2=pick2;pick2=function(id){s.o=0;p2(id);setEv();render()};
+function inv(g,b,ev){var gp=esc(s.gp),gh=esc(s.gh),bp=esc(s.bp),bh=esc(s.bh),e=ev.toLowerCase();
+ var en=(s.gp?`We, <b>${gp}</b>${s.gh?', '+gh:''}, cordially invite you to the ${e} of our beloved son <b>${g}</b> with <b>${b}</b>`:`You are warmly invited to the ${e} of <b>${g}</b> with <b>${b}</b>`)+(s.bp?`, daughter of <b>${bp}</b>${s.bh?', '+bh:''}`:'')+'.';
+ var ml=s.gp&&s.bp?`ഞങ്ങൾ <b>${gp}</b>${s.gh?' ('+gh+')':''}, ഞങ്ങളുടെ പ്രിയപുത്രൻ <b>${g}</b> - <b>${b}</b> (<b>${bp}</b>${s.bh?', '+bh:''} എന്നിവരുടെ പുത്രി) എന്നിവരുടെ ${ev} ചടങ്ങിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.`:`<b>${g}</b> - <b>${b}</b> എന്നിവരുടെ ${ev} ചടങ്ങിലേക്ക് നിങ്ങളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.`;
+ return s.l==='ml'?ml:s.l==='both'?en+'<br><br>'+ml:en}
+function rd(id){return new Promise(function(res){var f=$(id).files[0];if(!f)return res('');var r=new FileReader();r.onload=function(){res(r.result)};r.readAsDataURL(f)})}
+function custSet(){Promise.all(['o_img','o_gimg','o_bimg'].map(rd)).then(function(a){
+ s.c=1;s.o=0;s.ev=$('o_fn').value||s.ev;s.ph=$('o_phone').value.trim();s.img=a[0];s.gimg=a[1];s.bimg=a[2];
+ var m={groom:'o_groom',bride:'o_bride',date:'o_date',time:'o_time',venue:'o_venue',msg:'o_msg',gp:'o_gp',gh:'o_gh',bp:'o_bp',bh:'o_bh',vs:'o_vs',x:'o_x'};
+ for(var k in m){s[k]=$(m[k]).value.trim();var e=document.querySelector('[data-k='+k+']');if(e)e.value=s[k]}
+ var f=$('o_mp3').files[0];if(f)$('aud').src=URL.createObjectURL(f);
+ $('omodal').classList.remove('on');location.hash='#invite';document.querySelector('[data-tab=pv]').click();render()})}
+$('o_go').addEventListener('click',function(){if($('o_cust').value.trim()&&$('o_groom').value.trim()&&$('o_bride').value.trim())custSet()});
+$('ph').addEventListener('click',function(e){var a=$('aud');if(e.target.closest('[data-mu]')){if(!a.src){toast('No music added');return}a.paused?a.play():a.pause()}else if(e.target.closest('[data-op]')&&a.src)a.play()});
+Object.assign(ML,{'Wedding Invitation':'വിവാഹ ക്ഷണം','Seeking your blessings':'അനുഗ്രഹം തേടി','Two families':'രണ്ട് കുടുംബങ്ങൾ','The groom':'വരൻ','The bride':'വധു','The celebrations':'ആഘോഷങ്ങൾ','Join us':'ഞങ്ങളോടൊപ്പം ചേരൂ','Location':'ലൊക്കേഷൻ','Calendar':'കലണ്ടർ','Counting down to the Muhurtham':'മുഹൂർത്തത്തിലേക്ക്','Get in touch':'ബന്ധപ്പെടുക','Connect with me':'ഞങ്ങളെ ബന്ധപ്പെടൂ','WhatsApp':'വാട്സ്ആപ്പ്','Call us':'വിളിക്കൂ','With love':'സ്നേഹപൂർവ്വം'});
+[['kumkum','#fffdfb','#4a1c26','#9b2f45','#f6e8ea'],['marigold','#fffaf0','#5a3a00','#c77d0a','#fdf0d2'],['sandal','#fdfaf3','#4a3a1c','#a67c2e','#f4ead2'],['saffron','#fffaf5','#6a2a08','#d2571a','#ffe8d6'],['peacock','#f6fbf8','#123d32','#1f6b57','#dff0e8']].forEach(function(a){var t=T.filter(function(x){return x[0]===a[0]})[0];if(t){t[4]=a[1];t[5]=a[2];t[2]=a[3];t[6]=a[4]}});
+$('themes').innerHTML=T.map(function(x){return'<button class="th" data-t="'+x[0]+'"><i style="background:'+x[2]+'"></i>'+x[1]+'</button>'}).join('');marks();carR();
+function hin(){return T.filter(function(x){return x[0]===s.t})[0][3]==='Hindu'}
+function rH(){
+ var p=$('ph'),q=T.filter(function(x){return x[0]===s.t})[0],g=esc(s.groom),b=esc(s.bride),ev=esc(s.ev);
+ p.dataset.v='Hindu';p.style.cssText='--pbg:'+q[4]+';--ptx:'+q[5]+';--pac:'+q[2]+';--phd:'+q[6]+';--dk:'+q[5]+';--dt:'+q[4];
+ var ph=function(u){return u?`<div style='background:url(${u}) center/cover'></div>`:'<div></div>'},fp=function(u){return u?`<div class='fp' style='float:none;margin:0 auto 8px;background:url(${u}) center/cover'></div>`:''};
+ var bg=BG[s.t]?` style='background:linear-gradient(color-mix(in srgb,var(--pbg) 70%,transparent),color-mix(in srgb,var(--pbg) 70%,transparent)),url(${BG[s.t]}) center/cover'`:'';
+ var im=`<div class='im' style='${s.img?'background-image:url('+s.img+')':''}'>${s.img?'':(s.gimg||s.bimg)?`<div class='sp'>${ph(s.gimg)}${ph(s.bimg)}</div>`:'🪔'}</div>`;
+ var h=`<div class='cv'${bg}><div><div class='k'>${CV.Hindu[0]}</div><div class='k' style='margin-top:10px;color:var(--pac)'>${L('Wedding Invitation')}</div></div>${im}<div><div class='hn'>${g}<i>&amp;</i>${b}</div><p class='k' style='margin:10px 0'>${esc(fd())}</p>${s.o?`<button class='obtn' style='border-radius:50%;padding:10px 15px' data-sc='hf'>⌄</button>`:`<div class='ld'><i></i></div><button class='obtn' data-op>${L('Open Invitation')}</button>`}</div></div>`;
+ if(!s.o){p.innerHTML=h;return}
+ var ds=(s.date||'').replace(/-/g,'')+'T'+(s.time||'00:00').replace(':','')+'00',tel=(s.ph||(s.c?'':'911234567890')).replace(/\D/g,'');
+ h+=`<div class='ps hh' id='hf'><div class='k'>${QT.Hindu[2]}</div><div class='k' style='margin-top:16px'>— ${L('Seeking your blessings')} —</div><h3>${L('Two families')}</h3><p>${inv(g,b,ev)}</p>${s.msg?`<p>${esc(s.msg)}</p>`:''}<div class='hc'>${fp(s.gimg)}<div class='k'>${L('The groom')}</div><div class='sc'>${g}</div>${s.gp?`<div class='cp'>S/O ${esc(s.gp)}</div>`:''}${s.gh?`<i>${esc(s.gh)}</i>`:''}</div><div class='hc'>${fp(s.bimg)}<div class='k'>${L('The bride')}</div><div class='sc'>${b}</div>${s.bp?`<div class='cp'>D/O ${esc(s.bp)}</div>`:''}${s.bh?`<i>${esc(s.bh)}</i>`:''}</div></div>`;
+ h+=`<div class='ps hh'><div class='k'>— ${L('The celebrations')} —</div><h3>${L('Join us')}</h3><div class='hc'><div class='k'>01</div><div class='sc'>${ev}</div><div class='cp'>${esc(fd())}</div>${s.time?`<div class='cp' style='color:var(--pac)'>${esc(ft())}</div>`:''}${s.x?`<div class='k' style='margin-top:6px'>${CX.Hindu}: ${esc(s.x)}</div>`:''}${s.venue?`<div class='cp' style='margin-top:14px'>${esc(s.venue)}</div><i>${esc(s.vs)}</i>`:''}<div style='margin-top:14px'>${s.venue?`<a class='hb' target='_blank' rel='noopener' href='https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(s.venue+' '+s.vs)}'>${L('Location')}</a>`:''}${s.date?`<a class='hb' target='_blank' rel='noopener' href='https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=${encodeURIComponent(s.groom+' & '+s.bride+' '+s.ev)}&amp;dates=${ds}/${ds}&amp;location=${encodeURIComponent(s.venue)}'>${L('Calendar')}</a>`:''}</div></div></div>`;
+ h+=`<div class='ps hh'><div class='k'>${L('Counting down to the Muhurtham')}</div><div class='cp' style='font-size:20px;margin:12px 0'>${esc(fd())}${s.time?' · '+esc(ft()):''}</div><div class='cd' id='cd'></div></div>`;
+ if(s.rsvp)h+=`<div class='ps hh'><h3>${L('RSVP')}</h3><p>${L('Will you join us?')}</p>`+['Attending','Maybe','Can’t make it'].map(function(x){return `<button class='pb${s.rs===x?' on':''}' data-r='${x}'>${L(x)}</button>`}).join('')+`</div>`;
+ h+=`<div class='ps hh wf' id='ws'><div class='k'>${L('With love')}</div><h3>${L('Send your wish')}</h3><input type='text' id='wn' placeholder='${L('Your name')}'><textarea id='wm' rows='3' placeholder='${L('Your message of love & blessing...')}'></textarea><button class='obtn' style='width:100%;border-radius:12px' data-snd>${L('Send your wish')}</button><div id='wl' style='margin-top:18px;text-align:left'>${wl()}</div></div>`;
+ if(tel)h+=`<div class='ps hh'><div class='k'>— ${L('Get in touch')} —</div><h3>${L('Connect with me')}</h3><p>Any questions? Reach out — I’d be happy to help.</p><a class='hb' target='_blank' rel='noopener' href='https://wa.me/${tel}'>${L('WhatsApp')}</a><a class='hb' href='tel:+${tel}'>${L('Call us')}</a></div>`;
+ h+=`<div class='ps hh' style='padding-bottom:80px'><div class='cp' style='letter-spacing:.4em'>${g.charAt(0)} · ${b.charAt(0)}</div><p>${L('With love')} — ${g}</p><p class='k'>${BL.Hindu[2]}</p><p class='k' style='opacity:.6'>Invitation by Wedora</p></div><div class='mbw'><button class='mb' data-mu>♪</button></div>`;
+ p.innerHTML=h;tick();
+}
+var FN={Muslim:['Nikah','Nikah & Reception','Wedding Reception (Walima)','Engagement','Mehendi'],Hindu:['Vivaha (Wedding)','Vivaha Muhurtham','Engagement (Nischayam)','Wedding Reception','Haldi','Mehendi'],Christian:['Holy Matrimony (Wedding)','Wedding Reception','Betrothal (Engagement)','Church Ceremony'],Common:['Wedding','Wedding Reception','Engagement','Save the Date']};
+function fnR(){var c=T.filter(function(x){return x[0]===s.t})[0][3],e=$('o_fn'),cur=e.value;e.innerHTML=FN[c].map(function(f){return'<option>'+esc(f)+'</option>'}).join('');if(FN[c].indexOf(cur)>-1)e.value=cur}
+function dsR(){$('o_t').innerHTML=['Muslim','Hindu','Christian','Common'].map(function(c){return'<optgroup label="'+c+'">'+T.filter(function(t){return t[3]===c}).map(function(t){return'<option value="'+t[0]+'">'+t[1]+'</option>'}).join('')+'</optgroup>'}).join('');$('o_t').value=s.t}
+$('o_t').addEventListener('change',function(){pick2($('o_t').value);fnR()});
+function route(){var h=location.hash,b=h==='#builder'||h==='#invite';$('land').hidden=b;$('app').hidden=!b;$('app').classList.toggle('inv',h==='#invite');$('bkd').hidden=!(h==='#invite'&&!s.c);if(b)window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+marks();render();
+</script>
+</body>
+</html>
