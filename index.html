@@ -202,7 +202,7 @@ $('pub').addEventListener('click',function(){toast('Demo: the live link (domain.
 $('dl').addEventListener('click',function(){$('out').value=s.title+'\n'+s.bride+' & '+s.groom+'\n\n'+s.msg+'\n\nDate: '+fd()+'\nTime: '+ft()+'\nVenue: '+s.venue;$('modal').classList.add('on')});
 $('cl').addEventListener('click',function(){$('modal').classList.remove('on')});
 $('cp').addEventListener('click',function(){var o=$('out');o.select();try{navigator.clipboard.writeText(o.value).then(function(){toast('Copied')},function(){toast('Press and hold to copy')})}catch(x){toast('Select the text to copy')}});
-var SCRIPT_URL='https://script.google.com/macros/s/AKfycbyOe_OncYdJi7bIEhBFAm2DvXNnDBAJBJL1qELzd-i3tK6IK609zoUNOoANuvyTQ4QtHw/exec';var pick='ivory';
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbz7PD_04FPoEEHMRRAlThzAWTlv6vZRRoD9YjjAtS2QG9JIi1XIwqxGCZX5mRmXOjWYFg/exec';var pick='ivory';
 document.querySelectorAll('.tp').forEach(function(e){e.addEventListener('click',function(){pick=e.dataset.t;document.querySelectorAll('.tp').forEach(function(x){x.classList.toggle('sel',x===e)});T.forEach(function(t){if(t[0]===pick)$('pk').textContent=t[1]})})});
 $('o_go').addEventListener('click',function(){
  var v=function(i){return $(i).value.trim()};
